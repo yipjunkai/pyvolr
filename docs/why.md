@@ -33,6 +33,7 @@ from _testcapi import DBL_MIN, DBL_MAX
 
 # What it should do (one-line fix):
 from sys import float_info
+
 DBL_MIN, DBL_MAX = float_info.min, float_info.max
 ```
 
@@ -63,6 +64,7 @@ For options pricing specifically:
    ```python
    # Before
    from py_vollib.black_scholes import black_scholes
+
    # After
    from pyvolr.compat.py_vollib.black_scholes import black_scholes
    ```

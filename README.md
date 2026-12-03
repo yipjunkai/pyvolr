@@ -12,7 +12,7 @@
 ```python
 from pyvolr import bs
 
-bs.price("c", S=100, K=105, T=0.5, r=0.05, sigma=0.2) # 4.581680167540007
+bs.price("c", S=100, K=105, T=0.5, r=0.05, sigma=0.2)  # 4.581680167540007
 ```
 
 ## ⚡ Performance
@@ -124,6 +124,7 @@ surface = bs.price("c", S=100, K=strike_grid, T=0.5, r=0.05, sigma=vol_grid)
 
 # Black-76 for options on futures / forwards — same API, F replaces S, no q.
 from pyvolr import black76
+
 black76.price("c", F=100, K=105, T=0.5, r=0.05, sigma=0.2)
 ```
 
@@ -178,7 +179,10 @@ The compat shim also preserves py_vollib's _unit conventions_: vega is per-1% vo
 from py_vollib_vectorized import vectorized_black_scholes, vectorized_implied_volatility
 
 # After
-from pyvolr.compat.py_vollib_vectorized import vectorized_black_scholes, vectorized_implied_volatility
+from pyvolr.compat.py_vollib_vectorized import (
+    vectorized_black_scholes,
+    vectorized_implied_volatility,
+)
 ```
 
 Two deliberate differences: importing the shim does **not** monkeypatch `py_vollib` (call the `vectorized_*` functions directly), and `pandas` is an optional dependency — `return_as="dataframe"`/`"series"` need it (`pip install pyvolr[pandas]`) and otherwise fall back to numpy with a one-time warning.
