@@ -647,6 +647,7 @@ fn bsm_iv<'py>(
 }
 
 #[pymodule]
+#[allow(clippy::used_underscore_items)] // PyO3 uses this name for the extension module.
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add(
         "__doc__",
