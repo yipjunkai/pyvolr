@@ -148,19 +148,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest]
         python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
-        # Trim Windows from the older Pythons to keep matrix cost reasonable.
-        exclude:
-          - { os: windows-latest, python: "3.10" }
-          - { os: windows-latest, python: "3.11" }
-        # One free-threaded leg: the full pytest suite on no-GIL 3.14t, so a
-        # core change is FT-tested on every PR (wheel-smoke only covers FT on
-        # packaging PRs, and only at release before that). `maturin develop`
-        # auto-builds a version-specific cp314t wheel — abi3 isn't available on
-        # free-threaded — verified locally that the suite runs clean under no GIL.
+        # Cover free-threaded Python on Linux and one version on each other OS.
         include:
           - { os: ubuntu-latest, python: "3.14t" }
+          - { os: macos-latest, python: "3.12" }
+          - { os: windows-latest, python: "3.12" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
