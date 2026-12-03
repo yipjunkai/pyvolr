@@ -85,11 +85,15 @@ fuzz_target!(|inp: Input| {
                 Flag::Put => (p_other, p),
             };
             let parity_lhs = c - put;
-            let parity_rhs = inp.s * (-inp.q * inp.t).exp() - inp.k * (-inp.r * inp.t).exp();
+            let discounted_s = inp.s * (-inp.q * inp.t).exp();
+            let discounted_k = inp.k * (-inp.r * inp.t).exp();
+            let parity_rhs = discounted_s - discounted_k;
             let scale = (inp.s.abs() + inp.k.abs()).max(1.0);
+            // Discounting can amplify rounding error beyond the input-scale tolerance.
+            let roundoff = 8.0 * f64::EPSILON * (discounted_s.abs() + discounted_k.abs());
             let err = (parity_lhs - parity_rhs).abs();
             assert!(
-                err < 1e-6 * scale,
+                err < 1e-6 * scale + roundoff,
                 "put-call parity violated: lhs={parity_lhs} rhs={parity_rhs} err={err}"
             );
         }
