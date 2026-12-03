@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/yipjunkai/pyvolr/compare/v0.1.7...v0.1.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** address dependency audit and clippy blockers ([#99](https://github.com/yipjunkai/pyvolr/issues/99)) ([568b750](https://github.com/yipjunkai/pyvolr/commit/568b7503c9af38d950a7a44d8dd9bddfa77e67dd))
+
 ## [0.1.7](https://github.com/yipjunkai/pyvolr/compare/v0.1.6...v0.1.7) (2026-07-05)
 
 

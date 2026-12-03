@@ -4,6 +4,14 @@ All notable changes to pyvolr are documented in this file. This file is
 maintained by [release-please](https://github.com/googleapis/release-please)
 from conventional commits — do not edit version sections by hand.
 
+## [0.1.8](https://github.com/yipjunkai/pyvolr/compare/v0.1.7...v0.1.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** address dependency audit and clippy blockers ([#99](https://github.com/yipjunkai/pyvolr/issues/99)) ([568b750](https://github.com/yipjunkai/pyvolr/commit/568b7503c9af38d950a7a44d8dd9bddfa77e67dd))
+* **fuzz:** account for discounted parity roundoff ([#101](https://github.com/yipjunkai/pyvolr/issues/101)) ([9ed238f](https://github.com/yipjunkai/pyvolr/commit/9ed238f3dda39e032ef6a4724c65be70efee2da7))
+
 ## [0.1.7](https://github.com/yipjunkai/pyvolr/compare/v0.1.6...v0.1.7) (2026-07-05)
 
 
