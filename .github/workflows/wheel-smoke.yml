@@ -41,7 +41,7 @@ jobs:
       - name: Export locked test deps for in-wheel verification
         run: uv export --locked --extra test --no-emit-project --output-file requirements-wheel-test.txt
       - name: Build + test the abi3 + free-threaded wheels with cibuildwheel
-        uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
+        uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
         env:
           # Two build IDs: the abi3 wheel that serves every GIL CPython >= 3.10,
           # plus one free-threaded build. The t-selector keeps the smoke covering
